@@ -1,0 +1,69 @@
+{
+  "checkout": {
+    "valid": {
+      "firstName": "João",
+      "lastName": "Teste",
+      "postalCode": "58000"
+    },
+    "missingFirstName": {
+      "firstName": "",
+      "lastName": "Silva",
+      "postalCode": "10001"
+    },
+    "missingLastName": {
+      "firstName": "João",
+      "lastName": "",
+      "postalCode": "58000"
+    },
+    "missingPostalCode": {
+      "firstName": "João",
+      "lastName": "Teste",
+      "postalCode": ""
+    },
+    "variants": [
+      {
+        "label": "Teste 1 US",
+        "firstName": "Maria",
+        "lastName": "Teste",
+        "postalCode": "10001"
+      },
+      {
+        "label": "Teste 2 UK",
+        "firstName": "Marcio",
+        "lastName": "Teste",
+        "postalCode": "A1A 1AB"
+      },
+      {
+        "label": "CEP só numérico",
+        "firstName": "Carol",
+        "lastName": "White",
+        "postalCode": "00000"
+      }
+    ]
+  },
+  "messages": {
+    "invalidCredentials": "Username and password do not match any user in this service",
+    "usernameRequired": "Username is required",
+    "passwordRequired": "Password is required",
+    "firstNameRequired": "First Name is required",
+    "lastNameRequired": "Last Name is required",
+    "userLockedOut": "Sorry, this user has been locked out",
+    "postalCodeRequired": "Postal Code is required",
+    "orderComplete": "Thank you for your order!"
+  },
+  "products": {
+    "expectedCount": 6,
+    "firstAZ": "Sauce Labs Backpack",
+    "firstZA": "Test.allTheThings() T-Shirt (Red)",
+    "firstLowHigh": "Sauce Labs Onesie",
+    "firstHighLow": "Sauce Labs Fleece Jacket",
+    "all": [
+      "Sauce Labs Backpack",
+      "Sauce Labs Bolt T-Shirt",
+      "Sauce Labs Bike Light",
+      "Sauce Labs Fleece Jacket",
+      "Sauce Labs Onesie",
+      "Test.allTheThings() T-Shirt (Red)"
+    ]
+  }
+}

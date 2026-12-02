@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { ENV } from './src/config/env';
 
 export default defineConfig({
   testDir: './src/ui/tests',
@@ -8,6 +9,8 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
+    baseURL: ENV.UI_BASE_URL,
+    testIdAttribute: 'data-test',
     trace: 'on-first-retry',
   },
 
