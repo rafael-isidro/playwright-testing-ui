@@ -6,7 +6,8 @@ Projeto de automação de testes end-to-end para a aplicação web [SauceDemo](h
 
 - Os testes ficam em `src/ui/tests` e o Playwright está configurado para Chromium, Firefox e WebKit.
 - O `playwright.config.ts` usa `ENV.UI_BASE_URL` como `baseURL` (padrão: `https://www.saucedemo.com`) e `data-test` como atributo dos test IDs.
-- Os cenários CT-AUTH-01 a CT-AUTH-05 da seção de autenticação já estão automatizados em `src/ui/tests/login.spec.ts`.
+- Os cenários TC-AUTH-01 a TC-AUTH-05 da seção de autenticação estão automatizados em `src/ui/tests/login.spec.ts`.
+- Os cenários TC-INV-01 a TC-INV-05 da seção de inventário estão automatizados em `src/ui/tests/inventory.spec.ts`.
 
 ## Autenticação
 
@@ -17,6 +18,18 @@ Projeto de automação de testes end-to-end para a aplicação web [SauceDemo](h
 | TC-AUTH-03 | Login com credenciais inválidas | Entrar com o usuário e a senha inválidos definidos em `USERS.invalid`. | O login não é concluído e é exibida a mensagem `Epic sadface: Username and password do not match any user in this service`. |
 | TC-AUTH-04 | Login sem usuário | Deixar o usuário vazio e preencher a senha padrão. | O login não é concluído e é exibida a mensagem `Epic sadface: Username is required`. |
 | TC-AUTH-05 | Login sem senha | Preencher o usuário padrão e deixar a senha vazia. | O login não é concluído e é exibida a mensagem `Epic sadface: Password is required`. |
+
+## Inventário
+
+Os testes autenticam com o usuário padrão antes de cada cenário. A quantidade esperada e os nomes iniciais após a ordenação vêm de `src/data/ui-data.json`.
+
+| ID | Cenário | Ação | Resultado esperado |
+|---|---|---|---|
+| TC-INV-01 | Exibir produtos | Abrir a página de inventário após o login. | São exibidos seis produtos. |
+| TC-INV-02 | Ordenar de A a Z | Selecionar a ordenação `az`. | O primeiro produto é `Sauce Labs Backpack`. |
+| TC-INV-03 | Ordenar de Z a A | Selecionar a ordenação `za`. | O primeiro produto é `Test.allTheThings() T-Shirt (Red)`. |
+| TC-INV-04 | Ordenar por preço crescente | Selecionar a ordenação `lohi`. | O primeiro produto é `Sauce Labs Onesie`. |
+| TC-INV-05 | Ordenar por preço decrescente | Selecionar a ordenação `hilo`. | O primeiro produto é `Sauce Labs Fleece Jacket`. |
 
 ## Execução
 
