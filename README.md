@@ -5,9 +5,11 @@ Projeto de automação de testes end-to-end para a aplicação web [SauceDemo](h
 ## Pré-requisitos para automação
 
 - Os testes ficam em `src/ui/tests` e o Playwright está configurado para Chromium, Firefox e WebKit.
+- A suíte foi configurada para rodar com um único worker para evitar excesso de requisições simultâneas ao SauceDemo público; cada teste usa seu próprio contexto do navegador.
 - O `playwright.config.ts` usa `ENV.UI_BASE_URL` como `baseURL` (padrão: `https://www.saucedemo.com`) e `data-test` como atributo dos test IDs.
 - Os cenários TC-AUTH-01 a TC-AUTH-05 da seção de autenticação estão automatizados em `src/ui/tests/login.spec.ts`.
 - Os cenários TC-INV-01 a TC-INV-05 da seção de inventário estão automatizados em `src/ui/tests/inventory.spec.ts`.
+- Os cenários TC-PUR-01 a TC-PUR-06 do fluxo de compra estão automatizados em `src/ui/tests/purchase.spec.ts`.
 
 ## Autenticação
 
@@ -30,6 +32,19 @@ Os testes autenticam com o usuário padrão antes de cada cenário. A quantidade
 | TC-INV-03 | Ordenar de Z a A | Selecionar a ordenação `za`. | O primeiro produto é `Test.allTheThings() T-Shirt (Red)`. |
 | TC-INV-04 | Ordenar por preço crescente | Selecionar a ordenação `lohi`. | O primeiro produto é `Sauce Labs Onesie`. |
 | TC-INV-05 | Ordenar por preço decrescente | Selecionar a ordenação `hilo`. | O primeiro produto é `Sauce Labs Fleece Jacket`. |
+
+## Fluxo de compra
+
+Cada cenário começa com login do usuário padrão e o produto `Sauce Labs Backpack` adicionado ao carrinho.
+
+| ID | Cenário | Ação | Resultado esperado |
+|---|---|---|---|
+| TC-PUR-01 | Exibir produto no carrinho | Abrir o carrinho após adicionar o produto. | O carrinho contém `Sauce Labs Backpack`. |
+| TC-PUR-02 | Remover produto do carrinho | Remover o produto selecionado. | O carrinho fica vazio. |
+| TC-PUR-03 | Validar primeiro nome obrigatório | Avançar no checkout sem primeiro nome. | O checkout exibe `First Name is required`. |
+| TC-PUR-04 | Validar sobrenome obrigatório | Avançar no checkout sem sobrenome. | O checkout exibe `Last Name is required`. |
+| TC-PUR-05 | Validar código postal obrigatório | Avançar no checkout sem código postal. | O checkout exibe `Postal Code is required`. |
+| TC-PUR-06 | Concluir compra | Preencher os dados válidos, revisar o produto e finalizar. | A confirmação contém `Thank you for your order!` e a URL é `/checkout-complete.html`. |
 
 ## Execução
 
