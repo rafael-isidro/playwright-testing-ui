@@ -46,6 +46,12 @@ Cada cenário começa com login do usuário padrão e o produto `Sauce Labs Back
 | TC-PUR-05 | Validar código postal obrigatório | Avançar no checkout sem código postal. | O checkout exibe `Postal Code is required`. |
 | TC-PUR-06 | Concluir compra | Preencher os dados válidos, revisar o produto e finalizar. | A confirmação contém `Thank you for your order!` e a URL é `/checkout-complete.html`. |
 
+## Resultado do relatório Allure
+
+Exemplo de execução: 16 testes aprovados, sem falhas (100%).
+
+![Relatório Allure com 16 testes aprovados](./image-allure-report.png)
+
 ## Execução
 
 ### Pré-requisitos
