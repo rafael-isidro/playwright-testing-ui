@@ -52,7 +52,7 @@ Cada cenário começa com login do usuário padrão e o produto `Sauce Labs Back
 
 Antes de executar o projeto, certifique-se de possuir:
 
-- [Node.js](https://nodejs.org/) versão 18 ou superior;
+- [Node.js](https://nodejs.org/) versão 22.18 ou superior (requisito do Allure Report 3);
 - npm instalado;
 - Git instalado (opcional, para clonar o repositório).
 
@@ -92,5 +92,13 @@ npm run test:ui
 npm run test:debug
 ````
 
+Os testes também geram os resultados do Allure em `allure-results/`. Após a execução, gere e abra o relatório HTML:
+
+```bash
+npm run allure:generate
+npm run allure:open
+```
+
+O comando `allure:generate` recria `allure-report/`; `allure:open` inicia um servidor local para visualizar o relatório. No GitHub Actions, o relatório Allure fica disponível para download no artefato `allure-report`, junto ao artefato `playwright-report`.
 
 Na UI, selecione um teste e clique no ícone de **Run** para executá-lo; use o modo de depuração para acompanhar as ações e os resultados passo a passo.

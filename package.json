@@ -2,11 +2,17 @@
   "name": "playwright-testing",
   "version": "1.0.0",
   "main": "index.js",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
-    "test": "npx playwright test",
-    "test:headed": "npx playwright test --headed",
-    "test:debug": "npx playwright test --debug",
-    "test:ui": "npx playwright test --ui"
+    "allure:clean": "node -e \"require('fs').rmSync('allure-results', { recursive: true, force: true })\"",
+    "test": "npm run allure:clean && npx playwright test",
+    "test:headed": "npm run allure:clean && npx playwright test --headed",
+    "test:debug": "npm run allure:clean && npx playwright test --debug",
+    "test:ui": "npm run allure:clean && npx playwright test --ui",
+    "allure:generate": "allure generate allure-results --clean",
+    "allure:open": "allure open allure-report"
   },
   "keywords": [],
   "author": "",
@@ -17,9 +23,12 @@
     "@types/node": "^26.6.11",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
-    "allure-commandline": "^2.46.2",
+    "allure": "^3.33.0",
     "allure-playwright": "^3.15.0",
     "dotenv": "^18.0.10",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "node": "^26.14.0"
   }
 }
