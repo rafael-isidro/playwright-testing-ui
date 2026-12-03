@@ -12,19 +12,30 @@ jobs:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
       with:
-        node-version: lts/*
+        node-version: 22
     - name: Install dependencies
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npx playwright test
+      run: npm run test
       env:
         STANDARD_USER: ${{ secrets.STANDARD_USER }}
         PASSWORD: ${{ secrets.PASSWORD }}
         BASE_URL: ${{ vars.BASE_URL }}
         PROBLEM_USER: ${{ secrets.PROBLEM_USER }}
         LOCKEDOUT_USER: ${{ secrets.LOCKEDOUT_USER }}
+
+    - name: Generate Allure report
+      if: always()
+      run: npm run allure:generate
+
+    - uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: allure-report
+        path: allure-report/
+        retention-days: 30
 
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
