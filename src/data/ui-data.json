@@ -1,7 +1,7 @@
 {
   "checkout": {
     "valid": {
-      "firstName": "João",
+      "firstName": "Joao",
       "lastName": "Teste",
       "postalCode": "58000"
     },
@@ -11,12 +11,12 @@
       "postalCode": "10001"
     },
     "missingLastName": {
-      "firstName": "João",
+      "firstName": "Joao",
       "lastName": "",
       "postalCode": "58000"
     },
     "missingPostalCode": {
-      "firstName": "João",
+      "firstName": "Joao",
       "lastName": "Teste",
       "postalCode": ""
     },

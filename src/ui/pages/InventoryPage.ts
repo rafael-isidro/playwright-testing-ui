@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from "@playwright/test";
+import { TIMEOUTS } from "@config/env";
 import type { SortOption } from "@models/index";
 
 export class InventoryPage {
@@ -23,8 +24,10 @@ export class InventoryPage {
   }
 
   async assertLoadedInventoryPage(): Promise<void> {
+    await expect(this.page).toHaveURL("/inventory.html", {
+      timeout: TIMEOUTS.DEFAULT,
+    });
     await expect(this.pageTitle).toHaveText("Products");
-    await expect(this.page).toHaveURL("/inventory.html");
   }
 
   async assertProductCount(expectedCount: number): Promise<void> {
@@ -37,5 +40,14 @@ export class InventoryPage {
 
   async assertFirstProductName(expectedName: string): Promise<void> {
     await expect(this.productNames.first()).toHaveText(expectedName);
+  }
+
+  async addProductToCart(productName: string): Promise<void> {
+    const product = this.inventoryItems.filter({ hasText: productName });
+    await product.getByRole("button", { name: "Add to cart" }).click();
+  }
+
+  async openCart(): Promise<void> {
+    await this.page.getByTestId("shopping-cart-link").click();
   }
 }
